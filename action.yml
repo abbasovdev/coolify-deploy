@@ -1,0 +1,21 @@
+name: Deploy to Coolify
+description: Create or update this repository's app in Coolify and deploy the current commit
+inputs:
+  token:
+    description: Coolify API token with read, write and deploy permissions
+    required: true
+  url:
+    description: Coolify dashboard address
+    default: https://coolify.abbasov.dev
+  config:
+    description: Path to the app settings file
+    default: coolify.json
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/deploy.py" "$CONFIG"
+      env:
+        COOLIFY_TOKEN: ${{ inputs.token }}
+        COOLIFY_URL: ${{ inputs.url }}
+        CONFIG: ${{ inputs.config }}
